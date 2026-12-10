@@ -6,7 +6,7 @@ Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube and
 
 [revanced-magisk-module](https://github.com/j-hc/revanced-magisk-module)
   
-Patches: mrx7014/MRXHalawa-Patches/patches-2.4.0.mpp  
-[Changelog](https://github.com/mrx7014/MRXHalawa-Patches/releases/tag/v2.4.0)
+Patches: mrx7014/MRXHalawa-Patches/patches-2.4.1.mpp  
+[Changelog](https://github.com/mrx7014/MRXHalawa-Patches/releases/tag/v2.4.1)
 
 CLI: MorpheApp/morphe-cli/morphe-desktop-2.6.3-all.jar    
