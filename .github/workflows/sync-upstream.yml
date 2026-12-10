@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       upstream_ref:
-        description: "Upstream branch, tag, or ref to merge"
+        description: "Upstream branch, tag, or ref to merge; short names prefer branches over tags"
         required: false
         default: "main"
         type: string
@@ -42,7 +42,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/j-hc/revanced-magisk-module.git
-          git fetch --no-tags upstream "$UPSTREAM_REF"
+          if [[ "$UPSTREAM_REF" == refs/heads/* || "$UPSTREAM_REF" == refs/tags/* ]]; then
+            upstream_refspec="$UPSTREAM_REF"
+          elif git ls-remote --exit-code --heads upstream "refs/heads/$UPSTREAM_REF" >/dev/null 2>&1; then
+            upstream_refspec="refs/heads/$UPSTREAM_REF"
+          else
+            upstream_refspec="$UPSTREAM_REF"
+          fi
+          echo "Fetching upstream ref: $upstream_refspec"
+          git fetch --no-tags upstream "$upstream_refspec"
           upstream_sha="$(git rev-parse FETCH_HEAD)"
 
           if git merge-base --is-ancestor "$upstream_sha" "$base_sha"; then
