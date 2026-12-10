@@ -51,6 +51,30 @@ jobs:
           GITHUB_REPOSITORY: $GITHUB_REPOSITORY
           NEXT_VER_CODE: ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}
 
+      - name: Verify YouTube outputs
+        shell: bash
+        run: |
+          shopt -s nullglob
+          youtube_apks=(build/youtube-morphe-*.apk)
+          youtube_modules=(build/youtube-morphe-module-*.zip)
+
+          if ((${#youtube_apks[@]} == 0 || ${#youtube_modules[@]} == 0)); then
+            echo "::error title=YouTube build incomplete::Expected both a YouTube APK and module ZIP in build/."
+            {
+              echo "## YouTube build validation failed"
+              echo "Expected both a YouTube APK and a YouTube module ZIP, but one or both are missing."
+              echo
+              echo "### Files in build/"
+              find build -maxdepth 1 -type f -printf '%f\n' 2>/dev/null | sort || true
+              if [[ -f build.md ]]; then
+                echo
+                echo "### Build log summary"
+                cat build.md
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
       - name: Get output
         id: get_output
         run: |
